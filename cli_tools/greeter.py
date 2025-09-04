@@ -1,2 +1,7 @@
+import click
+
+
+@click.command()
 def greet():
-    print(f"Hello")
+    """Displays a greeting to the user"""
+    click.echo(f"Hello")

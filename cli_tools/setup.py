@@ -9,6 +9,5 @@ setup(
     ],
     entry_points={
         'console_scripts': 'greetings=greeter:greet'
-
     }
 )
