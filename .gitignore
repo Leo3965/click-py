@@ -1,0 +1,4 @@
+/venv
+/.idea
+/.vscode
+/cli_tools/cli_tools.egg-info

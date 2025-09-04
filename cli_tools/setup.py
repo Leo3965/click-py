@@ -1,0 +1,14 @@
+from setuptools import setup
+
+setup(
+    name='cli_tools',
+    version='1.0',
+    py_modules=['greeter'],
+    install_requires=[
+        'click'
+    ],
+    entry_points={
+        'console_scripts': 'greetings=greeter:greet'
+
+    }
+)
