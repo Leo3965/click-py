@@ -1,4 +1,5 @@
 import typing
+import requests
 
 import click
 
@@ -30,3 +31,25 @@ def concat(inputs: typing.Collection[typing.IO], output: typing.IO):
             output.write(line)
         click.echo(f'Contents of {f.name} written to {output.name}')
         # concat file1.txt file2.txt file3.txt combined.txt
+
+
+@click.command()
+@click.argument('inputs', nargs=-1)
+def download(inputs):
+    """Downloads web resource from (url, filename) input pairs.
+
+    Example:
+
+      download http://xyz.com/p1.txt,page1.txt http://xyz.com/p2.txt,page2.txt
+
+      This fetches web resources by url and saves them locally to filename.
+    """
+
+    with click.progressbar(inputs) as bar:
+        for item in bar:
+            url, file_name = item.split(',')
+            response = requests.get(url)
+            with open(file_name, 'w') as fo:
+                fo.write(response.text)
+
+    # download https://www.gutenberg.org/cache/epub/76811/pg76811.txt,crash-dive.txt
