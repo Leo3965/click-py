@@ -6,7 +6,8 @@ setup(
     py_modules=['greeter', 'calculator', 'authenticate', 'fileutils', 'notes'],
     install_requires=[
         'click',
-        'requests'
+        'requests',
+        'pytest'
     ],
     entry_points={
         'console_scripts': [
