@@ -3,7 +3,7 @@ from setuptools import setup
 setup(
     name='cli_tools',
     version='1.0',
-    py_modules=['greeter', 'calculator', 'authenticate', 'fileutils'],
+    py_modules=['greeter', 'calculator', 'authenticate', 'fileutils', 'notes'],
     install_requires=[
         'click'
     ],
@@ -14,7 +14,8 @@ setup(
             'subtract=calculator:subtract',
             'authenticate=authenticate:auth',
             'note=fileutils:note',
-            'concat=fileutils:concat'
+            'concat=fileutils:concat',
+            'notes=notes:main'
         ]
     }
 )
