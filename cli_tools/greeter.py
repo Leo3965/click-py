@@ -8,7 +8,13 @@ import click
               default='en',
               type=click.Choice(['pt', 'en', 'es']),
               )
-def greet(name, lang):
+@click.option('--say-it',
+              type=int,
+              default=1,
+              help='Number of times to greet',
+              )
+def greet(name, lang, say_it):
     """Displays a greeting to the user"""
     greeting = 'Hello' if lang == 'en' else 'Olá' if lang == 'pt' else 'Hola'
-    click.echo(f"{greeting} {name}")
+    for _ in range(say_it):
+        click.echo(f"{greeting} {name}")
