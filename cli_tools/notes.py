@@ -36,32 +36,33 @@ def save_notes(notes):
 
 
 @click.group()
-def main():
+@click.pass_context
+def main(ctx):
     """Program for managing notes"""
-    pass
-
-
-@main.command()
-def show():
-    """Show all notes"""
+    # shared context to all commands
     if not NOTES_DB.parent.exists():
         NOTES_DB.parent.mkdir()
         NOTES_DB.touch()
 
-    notes = load_notes()
+        ctx.ensure_object(dict)
+        ctx.obj['notes'] = load_notes()
+
+
+@main.command()
+@click.pass_context
+def show(ctx):
+    """Show all notes"""
+    notes = ctx.obj['notes']
     print_header()
     for i, note in enumerate(notes, start=1):
         print_note(i, note)
 
 
 @main.command()
-def add():
+@click.pass_context
+def add(ctx):
     """Add a new note"""
-    if not NOTES_DB.parent.exists():
-        NOTES_DB.parent.mkdir()
-        NOTES_DB.touch()
-
-    notes = load_notes()
+    notes = ctx.obj['notes']
 
     created = datetime.now().isoformat()
     contents = click.prompt("Note context")
@@ -71,14 +72,10 @@ def add():
 
 
 @main.command()
-def remove():
-    """Remove a note"""
-    """Deletes note in notes database."""
-    if not NOTES_DB.parent.exists():
-        NOTES_DB.parent.mkdir()
-        NOTES_DB.touch()
-
-    notes = load_notes()
+@click.pass_context
+def remove(ctx):
+    """Remove a note."""
+    notes = ctx.obj['notes']
 
     print_header()
     for i, note in enumerate(notes, start=1):
@@ -96,13 +93,10 @@ def remove():
 
 
 @main.command()
-def update():
+@click.pass_context
+def update(ctx):
     """Update a note"""
-    if not NOTES_DB.parent.exists():
-        NOTES_DB.parent.mkdir()
-        NOTES_DB.touch()
-
-    notes = load_notes()
+    notes = ctx.obj['notes']
 
     print_header()
     for i, note in enumerate(notes, start=1):
