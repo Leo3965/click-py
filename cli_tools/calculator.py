@@ -3,17 +3,32 @@ import click
 
 @click.command()
 @click.argument('xs', type=int, nargs=-1)
-def subtract(xs):
+@click.option('-v', '--verbose',
+              help='Show additional output',
+              is_flag=True,
+              )
+def subtract(xs, verbose):
     """Subtract numbers"""
     result = xs[0]
     for x in xs[1:]:
         result -= x
 
-    click.echo(result)
+    if verbose:
+        click.echo(f"Subtracting {' - '.join(map(str, xs))} = {result}")
+    else:
+        click.echo(result)
 
 
 @click.command()
 @click.argument('xs', type=int, nargs=-1)
-def add(xs):
+@click.option('-v', '--verbose',
+              help='Show additional output',
+              is_flag=True,
+              )
+def add(xs, verbose):
     """Add numbers"""
-    click.echo(sum(xs))
+    result = sum(xs)
+    if verbose:
+        click.echo(f"Adding {' + '.join(map(str, xs))} = {result}")
+    else:
+        click.echo(result)
