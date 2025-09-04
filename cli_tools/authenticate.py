@@ -4,6 +4,14 @@ import click
 @click.command()
 @click.option('--username', '-u', prompt=True)
 @click.option('--password', '-p', prompt=True, hide_input=True, confirmation_prompt=True)
-def auth(username, password):
+def authenticate(username, password):
     """Provides user authentication"""
+    click.echo(f"Logging in {username}")
+
+
+@click.command()
+def auth():
+    """Provides user authentication"""
+    username = click.prompt('Username', type=str)
+    password = click.prompt('Password', type=str, hide_input=True, confirmation_prompt=True)
     click.echo(f"Logging in {username}")
