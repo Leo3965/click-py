@@ -12,8 +12,8 @@ def authenticate(username, password):
 @click.command()
 def auth():
     """Provides user authentication"""
-    username = click.prompt('Username', type=str)
-    password = click.prompt('Password', type=str, hide_input=True, confirmation_prompt=True)
+    username = click.prompt('username', type=str)
+    password = click.prompt('password', type=str, hide_input=True, confirmation_prompt=True)
 
     if click.confirm('Are you an admin?'):
         admin_id = click.prompt('Admin ID', type=int, prompt_suffix='>')
