@@ -2,6 +2,8 @@ import click
 
 
 @click.command()
-def greet():
+@click.argument('first_name')
+@click.argument('last_name')
+def greet(first_name, last_name):
     """Displays a greeting to the user"""
-    click.echo(f"Hello")
+    click.echo(f"Hello {first_name} {last_name}")
