@@ -14,4 +14,9 @@ def auth():
     """Provides user authentication"""
     username = click.prompt('Username', type=str)
     password = click.prompt('Password', type=str, hide_input=True, confirmation_prompt=True)
-    click.echo(f"Logging in {username}")
+
+    if click.confirm('Are you an admin?'):
+        admin_id = click.prompt('Admin ID', type=int, prompt_suffix='>')
+        click.echo(f"Logging in as admin {username} ID = {admin_id}")
+    else:
+        click.echo(f"Logging in {username}")
